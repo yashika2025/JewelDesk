@@ -1,8 +1,6 @@
-# JewelDesk – Jewellery Management System
+# JewelDesk – Jewellery Store with Live Gold Pricing & Multilingual AI Stylist
 
 A full-stack web app for a retail jewellery shop: a multi-page storefront, an owner dashboard, live gold and silver rate-based pricing, customer accounts, and an AI jewellery stylist.
-
-Built for **Nav Durga Jewellers, Hisua, Bihar**.
 
 ## Features
 
