@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Confirmed | Nav Durga Jewellers</title>
+</head>
+<body>
+
+    <h1>Thank you for your order!</h1>
+
+    <p>Your order has been successfully placed.</p>
+
+    <h3>Order Number:</h3>
+    <p>{{ order.order_number }}</p>
+
+    <h3>Order Total:</h3>
+    <p>₹{{ order.total_amount }}</p>
+
+    <p>Payment Method: {{ order.get_payment_method_display }}</p>
+
+    <p>Order Status: {{ order.get_status_display }}</p>
+
+    <a href="/">Continue Shopping</a>
+
+</body>
+</html>

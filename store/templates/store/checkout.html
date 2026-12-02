@@ -1,0 +1,69 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Nav Durga Jewellers</title>
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Nav Durga Jewellers</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="{% url 'cart_detail' %}">Shopping Bag</a>
+        </nav>
+    </header>
+
+    <main class="checkout-container">
+
+        <h2>Complete Your Order</h2>
+        <p>Enter your delivery details below.</p>
+
+        <form method="POST" action="{% url 'checkout_page' %}">
+            {% csrf_token %}
+
+            <h3>Customer Information</h3>
+
+            <label>Full Name</label>
+            <input type="text" name="name" maxlength="150" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email">
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone" maxlength="20" required>
+
+            <h3>Delivery Address</h3>
+
+            <label>Full Address</label>
+            <textarea name="shipping_address" required></textarea>
+
+            <label>City</label>
+            <input type="text" name="city" required>
+
+            <label>State</label>
+            <input type="text" name="state" required>
+
+            <label>PIN Code</label>
+            <input type="text" name="pincode" maxlength="6" required>
+
+            <h3>Payment Method</h3>
+
+            <label>
+                <input type="radio" name="payment_method" value="COD" checked>
+                Cash on Delivery
+            </label>
+
+            <button type="submit">Place Order</button>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

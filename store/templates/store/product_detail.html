@@ -1,0 +1,92 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ product.name }} | Nav Durga Jewellers</title>
+
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NAV DURGA JEWELLERS</div>
+    <div class="tagline">TIMELESS BEAUTY • ETERNAL TRADITION</div>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="{% url 'category_products' product.category.slug %}">
+        {{ product.category.name }}
+    </a>
+</nav>
+
+<section class="products">
+
+    <div class="product-grid">
+
+        <div class="product-card">
+            <img src="{{ product.main_image.url }}"
+                 alt="{{ product.name }}">
+        </div>
+
+        <div>
+            <h1>{{ product.name }}</h1>
+
+            <h2>₹{{ product.price }}</h2>
+
+            <p>{{ product.description }}</p>
+
+            <p>Material: {{ product.get_material_display }}</p>
+
+            {% if product.purity %}
+                <p>Purity: {{ product.purity }}</p>
+            {% endif %}
+
+            {% if product.weight %}
+                <p>Weight: {{ product.weight }} g</p>
+            {% endif %}
+
+            <p>Availability:
+                {% if product.stock_quantity > 0 %}
+                    In Stock
+                {% else %}
+                    Out of Stock
+                {% endif %}
+            </p>
+
+        </div>
+        <form method="POST" action="{% url 'add_to_cart' product.id %}">
+    {% csrf_token %}
+
+    <label for="quantity">Quantity:</label>
+
+    <input
+        type="number"
+        name="quantity"
+        id="quantity"
+        value="1"
+        min="1"
+        max="{{ product.stock_quantity }}"
+        required
+    >
+
+    <button type="submit">Add to Cart</button>
+</form>
+
+    </div>
+
+    <p><a href="/">← Continue Shopping</a></p>
+
+</section>
+
+<footer>
+    © 2026 Nav Durga Jewellers. All Rights Reserved.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Bag | Nav Durga Jewellers</title>
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>Nav Durga Jewellers</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'cart_detail' %}">Shopping Bag</a>
+    </nav>
+</header>
+
+<main class="cart-container">
+
+    <h2>Your Shopping Bag</h2>
+    <p class="cart-subtitle">Your selected treasures, all in one place.</p>
+
+    {% if cart|length > 0 %}
+
+        <div class="cart-layout">
+
+            <section class="cart-products">
+
+                {% for item in cart %}
+                    <div class="cart-item">
+
+                        {% if item.product.main_image %}
+                            <img
+                                src="{{ item.product.main_image.url }}"
+                                alt="{{ item.product.name }}"
+                            >
+                        {% endif %}
+
+                        <div class="cart-item-details">
+                            <h3>{{ item.product.name }}</h3>
+                            <p>Price: ₹{{ item.price }}</p>
+
+                            <p class="item-subtotal">
+                                Subtotal: ₹{{ item.total_price }}
+                            </p>
+
+                            <!-- Update quantity -->
+                            <form method="POST"
+                                  action="{% url 'update_cart' item.product.id %}">
+                                {% csrf_token %}
+
+                                <label for="quantity-{{ item.product.id }}">
+                                    Quantity:
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="quantity-{{ item.product.id }}"
+                                    name="quantity"
+                                    value="{{ item.quantity }}"
+                                    min="1"
+                                    required
+                                >
+
+                                <button type="submit">
+                                    Update Quantity
+                                </button>
+                            </form>
+
+                            <!-- Remove product -->
+                            <form method="POST"
+                                  action="{% url 'remove_from_cart' item.product.id %}">
+                                {% csrf_token %}
+
+                                <button type="submit">
+                                    Remove
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+                {% endfor %}
+
+            </section>
+
+            <aside class="cart-summary">
+                <h3>Order Summary</h3>
+
+                <p>Items: {{ cart|length }}</p>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <strong>₹{{ cart.get_total_price }}</strong>
+                </div>
+
+                <a href="{% url 'checkout_page' %}" class="checkout-button">
+                    Proceed to Checkout
+                </a>
+
+                <a href="/" class="continue-shopping">
+                    Continue Shopping
+                </a>
+            </aside>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-cart">
+            <h3>Your shopping bag is empty</h3>
+            <p>Discover something beautiful from our collection.</p>
+            <a href="/" class="shop-button">Explore Jewellery</a>
+        </div>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>

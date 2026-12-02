@@ -1,0 +1,108 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nav Durga Jewellers | Timeless Elegance</title>
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NAV DURGA JEWELLERS</div>
+    <div class="tagline">TIMELESS BEAUTY • ETERNAL TRADITION</div>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+
+    {% for category in categories %}
+        <a href="{% url 'category_products' category.slug %}">
+            {{ category.name }}
+        </a>
+    {% endfor %}
+
+    <a href="{% url 'cart_detail' %}" class="cart-link">
+        🛍 Shopping Bag
+    </a>
+</nav>
+
+<section class="hero">
+    <h1>Elegance That Lasts Forever</h1>
+    <p>Discover jewellery crafted for your most beautiful moments.</p>
+    <a href="#new-arrivals">Explore Collection</a>
+</section>
+
+
+<section class="products" id="new-arrivals">
+
+    <h2 class="section-title">New Arrivals</h2>
+
+    <div class="product-grid">
+
+        {% for product in new_arrivals %}
+
+        <div class="product-card">
+
+            <a href="{% url 'product_detail' product.pk %}">
+
+                {% if product.main_image %}
+                    <img src="{{ product.main_image.url }}"
+                         alt="{{ product.name }}">
+                {% else %}
+                    <div class="no-product-image">
+                        Image Coming Soon
+                    </div>
+                {% endif %}
+
+            </a>
+
+            <h3>
+                <a href="{% url 'product_detail' product.pk %}">
+                    {{ product.name }}
+                </a>
+            </h3>
+
+            <p>Price: ₹{{ product.price }}</p>
+
+            {% if product.weight %}
+                <p>Weight: {{ product.weight }} g</p>
+            {% endif %}
+
+            {% if product.purity %}
+                <p>Purity: {{ product.purity }}</p>
+            {% endif %}
+
+            {% if product.stock_quantity > 0 %}
+                <p class="availability">Available</p>
+            {% else %}
+                <p class="availability">Currently Unavailable</p>
+            {% endif %}
+
+            <a href="{% url 'product_detail' product.pk %}"
+               class="view-product-button">
+                View Details
+            </a>
+
+        </div>
+
+        {% empty %}
+
+            <p>No new arrivals available yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<footer>
+    <p>© 2026 Nav Durga Jewellers. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ category.name }} | Nav Durga Jewellers</title>
+
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NAV DURGA JEWELLERS</div>
+    <div class="tagline">TIMELESS BEAUTY • ETERNAL TRADITION</div>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    {% for item in category_products_list %}
+        <a href="#">{{ item.name }}</a>
+    {% endfor %}
+</nav>
+
+<section class="products">
+
+    <h1 class="section-title">{{ category.name }} Collection</h1>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+            <div class="product-card">
+
+                <a href="{% url 'product_detail' product.pk %}">
+                    <img src="{{ product.main_image.url }}"
+                        alt="{{ product.name }}">
+                </a>
+
+                <h3>
+                    <a href="{% url 'product_detail' product.pk %}">
+                       {{ product.name }}
+                    </a>
+                </h3>
+
+                <p>₹{{ product.price }}</p>
+
+            </div>
+
+        {% empty %}
+            <p>No products available in this category yet.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Nav Durga Jewellers. All Rights Reserved.
+</footer>
+
+</body>
+</html>
